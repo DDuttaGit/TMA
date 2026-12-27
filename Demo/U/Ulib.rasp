@@ -35,11 +35,21 @@ def matmul_3dot3(){
 def softmax_3dot(){
     r, c = 3, length/3;
     exp = (2.718^tokens_float);
-    sel1, sel2, sel3 =(select(indices, c*0+c, <) and select(c*0+c, indices, >)), (select(indices, c*0+c, >=) and select(indices, c*1+c, <) and select(c*1+c, indices, >) and select(c*0+c, indices, <=)), (select(indices, c*1+c, >=) and select(indices, c*2+c, <) and select(c*2+c, indices, >) and select(c*1+c, indices, <=));
-    denom1, denom2, denom3 = c*aggregate(sel1, exp), c*aggregate(sel2, exp), c*aggregate(sel3, exp);
-    denom = (denom1+denom2+denom3);
+    row = (indices - indices%c)/c;
+    sameRow = select(row, row, ==);
+    denom = c*aggregate(sameRow, exp);
     return exp/denom;
 }
+
+# def softmax_3dot(){
+#     r, c = 3, length/3;
+#     exp = (2.718^tokens_float);
+#     sel1, sel2, sel3 =(select(indices, c*0+c, <) and select(c*0+c, indices, >)), (select(indices, c*0+c, >=) and select(indices, c*1+c, <) and select(c*1+c, indices, >) and select(c*0+c, indices, <=)), (select(indices, c*1+c, >=) and select(indices, c*2+c, <) and select(c*2+c, indices, >) and select(c*1+c, indices, <=));
+#     denom1, denom2, denom3 = c*aggregate(sel1, exp), c*aggregate(sel2, exp), c*aggregate(sel3, exp);
+#     denom = (denom1+denom2+denom3);
+#     return exp/denom;
+# }
+
 
 
 def MaxMinSort(){
