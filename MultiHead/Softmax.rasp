@@ -4,6 +4,16 @@ examples off
 
 def softmaxrect_3dot_2h(){
     h = 2;
+    c = length/(3*h);
+    exp = (2.718^tokens_float);
+    row = (indices - indices%c)/c;
+    sameRow = select(row, row, ==);
+    denom = c*aggregate(sameRow, exp);
+    return exp/denom;
+}
+
+def softmaxrect_3dot_2h_old(){
+    h = 2;
     r, c = 3, length/(3*h);
     exp = (2.73^tokens_float);
     
